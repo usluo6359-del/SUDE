@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sude'ye Özel</title>
+    <style>
+        /* Genel Tasarım */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0); /* Soft pembe tonları */
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #ad1457;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInDown 1.5s ease;
+        }
+
+        /* Dönen Fotoğraf Alanı */
+        .photo-container {
+            position: relative;
+            width: 250px;
+            height: 350px;
+            perspective: 1000px; /* 3D derinlik */
+        }
+
+        .photo-card {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: rotatePhoto 10s infinite linear;
+        }
+
+        /* Fotoğrafın yerleştirileceği yüzeyler */
+        .photo-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 8px solid white;
+            overflow: hidden;
+        }
+
+        .photo-face img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Animasyonlar */
+        @keyframes rotatePhoto {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Alt Mesaj */
+        .message {
+            margin-top: 40px;
+            font-size: 1.2rem;
+            color: #880e4f;
+            font-style: italic;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        /* Kalp Efektleri */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>GÖZLERİ GÜZELEE</h1>
+
+    <div class="photo-container">
+        <div class="photo-card">
+            <div class="photo-face" style="transform: rotateY(0deg);">
+                <img src="./ımages/1111.jpeg" alt="Sude">
+            </div>
+            <div class="photo-face" style="transform: rotateY(180deg);">
+                <img src="./ımages/2222.jpeg" alt="Sude">
+            </div>
+        </div>
+    </div>
+
+    <div class="message">
+        "Gülüşünle dünyayı aydınlatan Sudeyeee..."
+    </div>
+
+    <script>
+        // İsteğe bağlı: Arka planda uçuşan küçük noktalar veya efektler eklenebilir.
+        console.log("Sude için hazırlanan özel sayfa yüklendi.");
+    </script>
+</body>
+</html>
